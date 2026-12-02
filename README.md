@@ -32,7 +32,7 @@ npm test
 
 | File | What to edit |
 | --- | --- |
-| `src/data/profile.ts` | Contact/CV/Scholar links and the three featured projects |
+| `src/data/profile.ts` | Contact/CV/Scholar links and the four featured projects |
 | `src/data/news.ts` | News, newest first; dates use `YYYY-MM` or `YYYY-MM-DD` |
 | `src/data/publications.ts` | Publication titles, authors, venues, types, and verified links |
 | `src/pages/index.astro` | Introduction, recruitment announcement, and main page sections |

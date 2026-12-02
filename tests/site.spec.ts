@@ -39,23 +39,19 @@ test('publication type and text search work together, with an accessible reset',
   }
 });
 
-test('reduced motion prevents autoplay; explicit play and pause remain available', async ({ page }) => {
+test('videos autoplay in view, even with reduced motion; a manual pause is remembered', async ({ page }) => {
   await page.emulateMedia({reducedMotion: 'reduce'});
-  const videoRequests: string[] = [];
-  page.on('request', request => { if (request.url().endsWith('.mp4')) videoRequests.push(request.url()); });
   await page.goto('/#research');
   const video = page.locator('#ego-pi video');
   await video.scrollIntoViewIfNeeded();
-  expect(await video.evaluate((el: HTMLVideoElement) => el.paused)).toBe(true);
-  expect(videoRequests).toHaveLength(0);
-  await page.locator('#ego-pi').getByRole('button', {name: /^Play /}).click();
   await expect.poll(() => video.evaluate((el: HTMLVideoElement) => !el.paused && el.currentTime > 0)).toBe(true);
   await page.locator('#ego-pi').getByRole('button', {name: /^Pause /}).click();
   expect(await video.evaluate((el: HTMLVideoElement) => el.paused)).toBe(true);
-  await page.emulateMedia({reducedMotion: 'no-preference'});
   await page.locator('#publications').scrollIntoViewIfNeeded();
   await video.scrollIntoViewIfNeeded();
   expect(await video.evaluate((el: HTMLVideoElement) => el.paused)).toBe(true);
+  await page.locator('#ego-pi').getByRole('button', {name: /^Play /}).click();
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => !el.paused)).toBe(true);
 });
 
 test('content and video fallbacks work without JavaScript', async ({ browser }) => {
@@ -63,7 +59,7 @@ test('content and video fallbacks work without JavaScript', async ({ browser }) 
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:4321/');
   await expect(page.locator('.publication')).toHaveCount(publications.length);
-  await expect(page.getByRole('link', {name: 'Watch demonstration ↗'})).toHaveCount(3);
+  await expect(page.getByRole('link', {name: 'Watch demonstration ↗'})).toHaveCount(4);
   await expect(page.locator('[data-video-toggle]').first()).toBeHidden();
   await expect(page.locator('[data-publication-toolbar]')).toBeHidden();
   await context.close();

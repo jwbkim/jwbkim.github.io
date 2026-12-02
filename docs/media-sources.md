@@ -11,29 +11,32 @@ Prepared on 2026-09-08 from the researcher’s existing website and project webs
 
 ## Research previews
 
-All previews are 12-second H.264 MP4 files, 960 × 540 pixels, 24 fps, YUV420p, with fast-start metadata. WebP posters are extracted from the same source video at the times listed below. Research playback speed is inherited from the original footage and its annotations, not altered here.
+All previews are 12-second H.264 MP4 files (LongContextVLA: 38.7 seconds), 960 × 540 pixels, 24 fps, YUV420p, with fast-start metadata. WebP posters are extracted from the same source video at the times listed below. Research playback speed is inherited from the original footage and its annotations, not altered here.
 
 | Local asset | Exact original URL | Original excerpt | Poster time in original | MP4 bytes | WebP bytes |
 | --- | --- | --- | --- | ---: | ---: |
+| `longcontextvla.mp4` / `longcontextvla.webp` | https://jwbkim.github.io/longcontextvla/videos/highlight.mp4 (local copy supplied by the researcher, 2026-12-02) | 00:00–00:38.7 | 00:04.2 | 2,487,651 | 29,030 |
 | `ego-pi.mp4` / `ego-pi.webp` | https://egopipaper.github.io/resources/egopi_summary_faster.mp4 | 00:03–00:15 | 00:10 | 901,435 | 34,150 |
 | `srt-h.mp4` / `srt-h.webp` | https://h-surgical-robot-transformer.github.io/resources/tasks_srt_h/chole_teaser_landscape_comp_more.mp4 | 00:23–00:35 | 00:28 | 585,034 | 37,214 |
 | `srt.mp4` / `srt.webp` | https://surgical-robot-transformer.github.io/resources/tasks/teaser.mp4 | 00:14.5–00:26.5 | 00:19 | 1,023,436 | 32,742 |
 
 ### Content descriptions
 
+- **LongContextVLA:** opening title card (“Can robots use 1M tokens in real time?”), followed by a three-cup shell-game task labeled “Unseen 6-mix”, then a drawer put-away task labeled “Unseen drawer setup”, with the model's subtask, reasoning text, and frame-history counter overlaid. The excerpt ends at the original cut before the next segment. The footage is labeled 2×–4×.
 - **Ego-Pi:** human tomato-sorting demonstration, followed by a humanoid robot sorting tomatoes by color. The original video describes transfer of sorting logic from human data. The robot portion is labeled autonomous, 5×.
 - **SRT-H:** autonomous recovery behavior during tissue manipulation, including language instructions overlaid on the original footage. This is ex vivo surgical research using animal tissue; the project page supplies experimental context. The original footage is labeled autonomous, 6×.
 - **SRT:** autonomous knot tying with a disturbance on a surgical training pad, followed by needle-pickup recovery. Original annotations include 10× and 6× speed.
 
 ### Project pages
 
+- LongContextVLA: https://jwbkim.github.io/longcontextvla/
 - Ego-Pi: https://egopipaper.github.io/
 - SRT-H: https://h-surgical-robot-transformer.github.io/
 - Surgical Robot Transformer: https://surgical-robot-transformer.github.io/
 
 ## Verification
 
-Each final MP4 was inspected with `ffprobe`, and decoded fully with `ffmpeg -v error -i FILE -f null -`. All frames decoded without errors. Posters and portrait were visually inspected. Combined shipped media is approximately 2.64 MB (decimal). Source originals were downloaded into `/tmp` and are not shipped with the site.
+Each final MP4 was inspected with `ffprobe`, and decoded fully with `ffmpeg -v error -i FILE -f null -`. All frames decoded without errors. Posters and portrait were visually inspected. Combined shipped media is approximately 5.25 MB (decimal). Source originals were downloaded into `/tmp` and are not shipped with the site.
 
 ## Reproduce a preview
 

@@ -11,12 +11,12 @@ export const profile = {
 export interface ResearchProject {
   id: string;
   title: string;
-  venue: string;
+  venue?: string;
   description: string;
   authors: string;
   authorNote?: string;
-  url: string;
-  paper: string;
+  url?: string;
+  paper?: string;
   caption: string;
   distinctions?: { text: string; url?: string; context?: string }[];
   cover?: { image: string; alt: string; caption: string; url: string };
@@ -24,12 +24,21 @@ export interface ResearchProject {
 
 export const projects: ResearchProject[] = [
   {
+    id: 'longcontextvla',
+    title: 'LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning',
+    venue: 'Under review · 2026',
+    description: 'LongContextVLA ingests hundreds of images of memory while reasoning and generating actions in real time. In principle, it can handle up to 1M tokens (about 14k images, or ~8 hours of memory at 0.5 Hz) while keeping latency at 0.82 s.',
+    authors: 'Ji Woong Kim*, Ke Wang*, Ajay Sridhar, Aneesh Muppidi, Marcel Torne, Chelsea Finn',
+    url: 'https://jwbkim.github.io/longcontextvla/',
+    paper: 'https://jwbkim.github.io/longcontextvla/long_context_VLA.pdf',
+    caption: 'LongContextVLA demonstration',
+  },
+  {
     id: 'ego-pi',
     title: 'Ego-Pi: VLA Fine-Tuning for Ego-Centric Human and Robot Data',
     venue: 'CVPR Findings · 2026',
     description: 'We show that we can teach robots new tasks, such as new sorting rules, skill composition, and rule-based ordering, via co-training with human data. This is useful because if you want to steer your robot to perform new tasks, you can simply collect human data rather than further robot data.',
     authors: 'Ji Woong Kim*, Ke Wang*, Zipeng Fu, Sirui Chen, Cong Zhao, Jeff Lai, Chelsea Finn',
-    authorNote: '* Co-first authors',
     url: 'https://egopipaper.github.io/',
     paper: 'https://arxiv.org/abs/2606.08107',
     caption: 'Ego-Pi demonstration',

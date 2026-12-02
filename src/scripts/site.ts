@@ -54,7 +54,6 @@ document.querySelector('[data-reset-search]')?.addEventListener('click', () => {
 });
 
 // Only visible videos play. A user's pause is remembered, including on scroll/re-entry.
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
 const demos = [...document.querySelectorAll<HTMLVideoElement>('[data-demo-video]')];
 const inView = new Set<HTMLVideoElement>();
@@ -76,7 +75,7 @@ function setVideoUI(video: HTMLVideoElement) {
   button.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${button.dataset.title} video`);
 }
 function playIfAllowed(video: HTMLVideoElement) {
-  if (!reducedMotion.matches && !connection?.saveData && !document.hidden && !pausedByUser.has(video)) {
+  if (!connection?.saveData && !document.hidden && !pausedByUser.has(video)) {
     loadVideo(video);
     void video.play().catch(() => setVideoUI(video));
   }
@@ -102,4 +101,3 @@ demos.forEach(video => {
 document.addEventListener('visibilitychange', () => {
   demos.forEach(video => { if (document.hidden) video.pause(); else if (inView.has(video)) playIfAllowed(video); });
 });
-reducedMotion.addEventListener('change', () => demos.forEach(video => { if (reducedMotion.matches) video.pause(); else if (inView.has(video)) playIfAllowed(video); }));

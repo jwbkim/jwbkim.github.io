@@ -8,6 +8,14 @@ export interface NewsItem {
 // Months follow the homepage; see docs/content-sources.md for discrepancies.
 export const news: NewsItem[] = [
   {
+    date: '2026-12',
+    content: [
+      'Our paper ',
+      { text: 'LongContextVLA', url: 'https://jwbkim.github.io/longcontextvla/' },
+      ' is released! It ingests hundreds of images of memory while reasoning and generating actions in real time.',
+    ],
+  },
+  {
     date: '2026-11',
     content: ['Giving a talk at the Georgia Chapter of the American College of Cardiology.'],
   },
