@@ -1,7 +1,7 @@
 ---
 /** Vendored vector sources and licenses: docs/icon-sources.md. */
 interface Props {
-  name: 'cv' | 'scholar' | 'github' | 'linkedin' | 'x' | 'email';
+  name: 'cv' | 'document' | 'scholar' | 'github' | 'linkedin' | 'x' | 'email';
   size?: number;
 }
 
@@ -28,11 +28,15 @@ const viewBox = name === 'github' || name === 'linkedin' || name === 'x'
   aria-hidden="true"
   focusable="false"
 >
-  {name === 'cv' ? (
+  {name === 'cv' || name === 'document' ? (
     <>
       <path d="M5 2.75h9l5 5v13.5H5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
       <path d="M14 2.75v5h5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
-      <text x="12" y="17" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.4" font-weight="700" letter-spacing="-.25">CV</text>
+      {name === 'cv' ? (
+        <text x="12" y="17" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.4" font-weight="700" letter-spacing="-.25">CV</text>
+      ) : (
+        <path d="M8 12h8M8 15h8M8 18h5" fill="none" stroke="currentColor" stroke-width="1.4" />
+      )}
     </>
   ) : name === 'email' ? (
     <>

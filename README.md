@@ -32,7 +32,7 @@ npm test
 
 | File | What to edit |
 | --- | --- |
-| `src/data/profile.ts` | Contact/CV/Scholar links and the four featured projects |
+| `src/data/profile.ts` | Profile and document links and the four featured projects |
 | `src/data/news.ts` | News, newest first; dates use `YYYY-MM` or `YYYY-MM-DD` |
 | `src/data/publications.ts` | Publication titles, authors, venues, types, and verified links |
 | `src/pages/index.astro` | Introduction, recruitment announcement, and main page sections |
@@ -41,6 +41,7 @@ npm test
 | `src/styles/global.css` | Typography, spacing, colors, and responsive layout |
 | `public/media/` | Portrait, video posters, and short research clips |
 | `public/cv.pdf` | Replace with your updated CV, keeping this stable filename |
+| `public/research_statement_jiwoong_kim.pdf` | Replace with your updated research statement |
 
 Set `upcoming: true` on future news and remove it after the event. Keep stable publication IDs. The full migrated bibliography includes journal, conference, preprint, and workshop records; source discrepancies are documented in [content sources](docs/content-sources.md). See [media sources](docs/media-sources.md) before replacing project footage.
 

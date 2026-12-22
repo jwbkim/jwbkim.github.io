@@ -48,15 +48,9 @@ ffmpeg -ss POSTER_TIME -i SOURCE.mp4 -frames:v 1 -vf "scale=960:-2" \
   -c:v libwebp -quality 84 OUTPUT.webp
 ```
 
-## Curriculum vitae
+## CV and research statement
 
-- Local file: `public/cv.pdf`
-- Source: https://raw.githack.com/jkim447/cv_stuff/main/Brian_Kim_CV_August_2026.pdf
-- Downloaded 2026-09-08; copied from the verified content-migration download.
-- August 2026 CV; unmodified PDF, six A4 pages, 98,521 bytes.
-- Verified with `pdfinfo`: PDF 1.5, six pages, unencrypted, no embedded JavaScript.
-- SHA-256: `d78e6d715d516e525a779ebd691491168e4be40ce25c44de8e738383b9f907dd`.
-- The local copy provides a stable download. Replace this file when publishing a newer CV.
+The researcher supplied both PDFs in December 2026. The site serves `cv_jiwoong_kim.pdf` at the existing `/cv.pdf` address and links to `research_statement_jiwoong_kim.pdf` alongside it. Each document has five US Letter pages.
 
 ## Science Robotics cover
 

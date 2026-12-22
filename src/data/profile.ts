@@ -4,6 +4,7 @@ export const profile = {
   email: 'jwbkim@stanford.edu',
   scholar: 'https://scholar.google.com/citations?user=Z_lj4yMAAAAJ&hl=en',
   cv: `${import.meta.env.BASE_URL}cv.pdf`,
+  researchStatement: `${import.meta.env.BASE_URL}research_statement_jiwoong_kim.pdf`,
   original: 'https://sites.google.com/view/jkimrobot/home',
   personal: `${import.meta.env.BASE_URL}personal/`,
 };
